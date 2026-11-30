@@ -135,5 +135,5 @@ servidor.delete("/api/productos/:id", verificarAdmin, async (req, res) => {
 // Activar servidor
 const puerto = process.env.PORT;
 servidor.listen(puerto, function () {
-    console.log("Servidor activo);
+    console.log("Servidor activo");
 });
