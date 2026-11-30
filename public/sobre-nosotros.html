@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - Pollería y Despensa Ambrosio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="brand">
+                <img src="imagenes/logo.png" alt="Logo Pollería Ambrosio" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">Ambrosio</span>
+                    <span class="brand-subtitle">Pollería y Despensa</span>
+                </div>
+            </a>
+            <nav class="nav-menu active-always">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn cart-btn" id="btnAbrirCarrito" aria-label="Ver carrito">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="contadorCarrito">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="story-hero">
+        <div class="container story-card">
+            <img src="imagenes/logo.png" alt="Logo Ambrosio" class="story-logo">
+            <span class="section-tag">Nuestra historia</span>
+            <h1>Una historia que nace desde el corazón del hogar</h1>
+            <p>
+                <strong>Pollería y Despensa Ambrosio</strong> no nació en una oficina; nació en casa. Decidimos arrancar este emprendimiento en nuestro propio hogar impulsados por el deseo de dejar de trabajar afuera y poder compartir más tiempo, mates y momentos con nuestros hijos mientras los vemos crecer.
+            </p>
+            <p>
+                Hoy, aprovechamos que estamos en un punto estratégico de mucho paso para ofrecerte a vos esa misma comodidad que buscamos para nuestra vida. Queremos que al pasar por acá encuentres absolutamente todo lo necesario para el día a día en un solo lugar, atendido con la calidez de tus propios vecinos.
+            </p>
+            <div class="story-cta">
+                <i class="fa-solid fa-heart"></i> ¡Pasá hoy por Pollería y Despensa Ambrosio y resolvé la mesa familiar en un toque!
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo completo / destacados con botón para añadir al carrito -->
+    <section class="productos-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Destacados y Catálogo</span>
+                <h2>Nuestros Productos por Categoría</h2>
+                <p>Sumá directo al carrito lo que necesites para hoy.</p>
+            </div>
+            <div class="categorias-pills" id="filtrosCategorias">
+                <button class="pill-btn active" data-cat="todas">Todos</button>
+            </div>
+            <div class="productos-grid" id="grillaProductos">
+                <div class="loader">Cargando productos...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANEL LATERAL CARRITO DE COMPRAS -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> Tu Pedido</h3>
+            <button id="btnCerrarCarrito"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="listaCarrito"></div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimado:</span>
+                <strong id="totalCarrito">$0,00</strong>
+            </div>
+            <button class="btn-whatsapp" id="btnContinuarCompra">
+                <i class="fa-brands fa-whatsapp"></i> Continuar compra
+            </button>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>

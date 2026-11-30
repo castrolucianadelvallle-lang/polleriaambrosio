@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pollería y Despensa Ambrosio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- HEADER RESPONSIVE -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Botón Hamburguesa (Solo móvil - Izquierda) -->
+            <button class="btn-hamburguesa" id="btnHamburguesa" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Marca / Logo (Centro en móvil, Izquierda en escritorio) -->
+            <a href="index.html" class="brand">
+                <img src="imagenes/logo.png" alt="Logo Pollería Ambrosio" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">Ambrosio</span>
+                    <span class="brand-subtitle">Pollería y Despensa</span>
+                </div>
+            </a>
+
+            <!-- Barra de Navegación -->
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#como-llegar" class="nav-link">Cómo llegar</a></li>
+                    
+                    <!-- Desplegable de Categorías desde MySQL -->
+                    <li class="nav-dropdown">
+                        <button class="nav-link dropdown-toggle" id="btnDropdownCat">
+                            Productos <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <ul class="dropdown-menu" id="menuCategorias">
+                            <li><a href="#productos" data-cat="todas">Todos los productos</a></li>
+                            <!-- Se carga dinámicamente desde la tabla categorias -->
+                        </ul>
+                    </li>
+
+                    <!-- Abre archivo nuevo con la historia -->
+                    <li><a href="sobre-nosotros.html" target="_blank" class="nav-link">Sobre nosotros</a></li>
+                </ul>
+            </nav>
+
+            <!-- Acciones Derecha: Lupa y Carrito -->
+            <div class="header-actions">
+                <button class="icon-btn" id="btnAbrirBuscador" aria-label="Buscar productos" title="Buscar productos">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="icon-btn cart-btn" id="btnAbrirCarrito" aria-label="Ver carrito" title="Carrito de compras">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="contadorCarrito">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de búsqueda desplegable -->
+        <div class="search-bar-wrapper" id="barraBusqueda">
+            <div class="search-bar-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="inputBuscador" placeholder="¿Qué estás buscando hoy? Ej: Pollo entero, paleta, harina...">
+                <button id="btnCerrarBuscador" aria-label="Cerrar búsqueda"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CARRUSEL DE PROMOCIONES (carro1, carro2, carro3) -->
+    <section class="hero-carousel">
+        <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide active">
+                <img src="imagenes/carro1.jpg" onerror="this.onerror=null;this.src='imagenes/carro1.png'" alt="Promoción Cuenta DNI Banco Provincia">
+                <div class="carousel-caption">
+                    <span class="badge-promo">Ahorro Semanal</span>
+                    <h2>Promociones con Cuenta DNI</h2>
+                    <p>Aprovechá los descuentos especiales del Banco Provincia en productos de granja y despensa.</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="imagenes/carro2.jpg" onerror="this.onerror=null;this.src='imagenes/carro2.png'" alt="Promo Alimentos Banco La Pampa">
+                <div class="carousel-caption">
+                    <span class="badge-promo">Beneficio Bancario</span>
+                    <h2>Promo Alimentos Banco La Pampa</h2>
+                    <p>Llevá todo lo que necesitás para la mesa familiar con reintegros exclusivos.</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="imagenes/carro3.jpg" onerror="this.onerror=null;this.src='imagenes/carro3.png'" alt="Ofertas Pollería y Despensa Ambrosio">
+                <div class="carousel-caption">
+                    <span class="badge-promo">Frescura de Barrio</span>
+                    <h2>Calidad y Atención Familiar</h2>
+                    <p>Pollo fresco todos los días, fiambres seleccionados, congelados y almacén en un solo lugar.</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control prev" id="prevSlide" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="carousel-control next" id="nextSlide" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- SECCIÓN DE PRODUCTOS -->
+    <main class="productos-section" id="productos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nuestro Catálogo</span>
+                <h2>Productos de Granja y Despensa</h2>
+                <p>Elegí una categoría o buscá tu producto favorito y armá tu pedido para retirar o coordinar por WhatsApp.</p>
+            </div>
+
+            <!-- Filtros rápidos por categoría -->
+            <div class="categorias-pills" id="filtrosCategorias">
+                <button class="pill-btn active" data-cat="todas">Todos</button>
+            </div>
+
+            <!-- Grilla Dinámica de Productos -->
+            <div class="productos-grid" id="grillaProductos">
+                <div class="loader">Cargando productos frescos...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER / CÓMO LLEGAR / INFORMACIÓN DEL LOCAL -->
+    <footer class="footer" id="como-llegar">
+        <div class="container footer-grid">
+            <!-- Info del negocio -->
+            <div class="footer-info">
+                <div class="footer-brand">
+                    <img src="imagenes/logo.png" alt="Ambrosio">
+                    <div>
+                        <h3>Pollería y Despensa Ambrosio</h3>
+                        <p>Resolvé la mesa familiar en un toque.</p>
+                    </div>
+                </div>
+
+                <ul class="info-list">
+                    <li>
+                        <i class="fa-solid fa-location-dot icon-highlight"></i>
+                        <div>
+                            <strong>Dirección:</strong>
+                            <span>Bernardo de Elizondo 2321</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-clock icon-highlight"></i>
+                        <div>
+                            <strong>Horarios de atención:</strong>
+                            <span>Lunes a Sábados de 9:00 a 13:00 hs y de 17:00 a 21:30 hs.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-wallet icon-highlight"></i>
+                        <div>
+                            <strong>Métodos de pago:</strong>
+                            <div class="pagos-badges">
+                                <span class="pago-chip dni"><i class="fa-solid fa-mobile-screen"></i> Cuenta DNI</span>
+                                <span class="pago-chip mp"><i class="fa-solid fa-handshake"></i> Mercado Pago</span>
+                                <span class="pago-chip efectivo"><i class="fa-solid fa-money-bill-wave"></i> Efectivo</span>
+                                <span class="pago-chip billeteras"><i class="fa-solid fa-qrcode"></i> Todas las billeteras virtuales</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Redes sociales -->
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram Pollería_Ambrosio" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook Pollería Ambrosio" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/5492342411556" target="_blank" aria-label="WhatsApp Pollería Ambrosio" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Mapa Interactivo de Google Maps -->
+            <div class="footer-map">
+                <h4><i class="fa-solid fa-map-location-dot"></i> Cómo llegar</h4>
+                <div class="map-frame">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Bernardo%20de%20Elizondo%202321&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="280" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Pollería y Despensa Ambrosio. Todos los derechos reservados. </p>
+        </div>
+    </footer>
+
+    <!-- PANEL LATERAL CARRITO DE COMPRAS -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-basket-shopping"></i> Tu Pedido</h3>
+            <button id="btnCerrarCarrito" aria-label="Cerrar carrito"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="cart-items" id="listaCarrito">
+            <p class="empty-cart">Tu carrito está vacío. ¡Agregá productos para comenzar!</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimado:</span>
+                <strong id="totalCarrito">$0,00</strong>
+            </div>
+            <button class="btn-whatsapp" id="btnContinuarCompra">
+                <i class="fa-brands fa-whatsapp"></i> Continuar compra
+            </button>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
